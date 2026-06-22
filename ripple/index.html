@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ripple · AXLN mini projects</title>
+    <link rel="stylesheet" href="../_shared/tokens.css" />
+    <link rel="stylesheet" href="../_shared/sketch.css" />
+  </head>
+  <body>
+    <header class="mini-head">
+      <span class="mini-head__name">ripple</span>
+      <nav class="mini-head__nav">
+        <a href="../">all projects</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.axln.studio/mini" target="_blank" rel="noreferrer">see it live &#8599;</a>
+      </nav>
+    </header>
+    <main id="stage" class="mini-stage"></main>
+    <script type="module">
+      import mount from "./ripple.ts";
+      const stage = document.getElementById("stage");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cleanup = mount(stage, { reduced });
+      window.addEventListener("pagehide", () => { try { cleanup && cleanup(); } catch {} });
+    </script>
+  </body>
+</html>
