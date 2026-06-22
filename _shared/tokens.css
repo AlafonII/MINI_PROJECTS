@@ -1,0 +1,67 @@
+/* ============================================================
+   AXLN — design tokens (the brand's single source of truth, copied from the
+   portfolio so the mini projects look exactly like they do on the site). The
+   sketches read --bg / --ink / --accent / --font-mono / --font-display off
+   :root at runtime, so these values recolour every canvas.
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+:root {
+  color-scheme: light;
+  /* --- core palette (exact, do not add new hues) --- */
+  --bg: #fafcfd; /* page background, cool near-white */
+  --ink: #3e454c; /* primary text / dark slate */
+  --accent: #f56400; /* orange — small pops ONLY */
+
+  /* --- derived greys: mixes of ink + bg, no new hues --- */
+  --ink-90: color-mix(in srgb, var(--ink) 90%, var(--bg));
+  --ink-70: color-mix(in srgb, var(--ink) 70%, var(--bg));
+  --ink-55: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  --ink-35: color-mix(in srgb, var(--ink) 35%, var(--bg));
+  --ink-muted: color-mix(in srgb, var(--ink) 80%, var(--bg));
+  --ink-18: color-mix(in srgb, var(--ink) 18%, var(--bg));
+  --hairline: color-mix(in srgb, var(--ink) 12%, var(--bg));
+  --ghost: color-mix(in srgb, var(--ink) 6%, var(--bg));
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--bg));
+
+  /* --- typography --- */
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Archivo Black", "Archivo", system-ui, sans-serif;
+
+  /* modular type scale (ratio ~1.333, perfect fourth) */
+  --step--1: clamp(0.72rem, 0.69rem + 0.15vw, 0.8rem);
+  --step-0: clamp(0.85rem, 0.82rem + 0.18vw, 0.95rem);
+  --step-1: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3.25rem);
+  --step-4: clamp(2.8rem, 2rem + 4vw, 5.5rem);
+  --step-5: clamp(3.6rem, 2.2rem + 7vw, 9rem);
+
+  /* --- spacing scale (8px base) --- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* --- layout --- */
+  --gutter: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+  --margin: clamp(1.25rem, 0.5rem + 4vw, 5rem);
+
+  /* --- motion --- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.18s;
+  --dur-mid: 0.4s;
+  --dur-slow: 0.7s;
+
+  /* --- misc --- */
+  --radius: 2px;
+  --border: 1px solid var(--hairline);
+}
+
+.mono { font-family: var(--font-mono); }
+
+/* the site is LIGHT ONLY — there is no dark mode and no theme switching. */
