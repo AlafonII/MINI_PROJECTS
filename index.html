@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AXLN — mini projects</title>
+    <link rel="stylesheet" href="_shared/tokens.css" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        line-height: 1.6;
+        padding: clamp(1.5rem, 5vw, 4rem) var(--margin) 5rem;
+      }
+      .lead { max-width: 64ch; }
+      .lead h1 {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        font-size: var(--step-3);
+        margin: 0 0 0.6rem;
+      }
+      .lead p { color: var(--ink-muted); font-size: var(--step-0); margin: 0.4rem 0; }
+      .lead a { color: var(--accent); text-decoration: none; }
+      .lead a:hover { text-decoration: underline; }
+      .group { margin-top: clamp(2rem, 5vw, 3.5rem); }
+      .group__head {
+        font-size: var(--step--1);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--ink-55);
+        border-bottom: var(--border);
+        padding-bottom: 0.5rem;
+        margin: 0 0 1rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+        gap: 0.8rem;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        padding: 1rem 1.1rem 0.9rem;
+        border: var(--border);
+        border-radius: calc(var(--radius) * 2);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 0.18s var(--ease-snap), transform 0.18s var(--ease-snap);
+      }
+      .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+      .card__name {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        font-size: var(--step-1);
+      }
+      .card__blurb { color: var(--ink-muted); font-size: var(--step--1); }
+      .card__id { color: var(--ink-35); font-size: 0.7rem; letter-spacing: 0.08em; margin-top: 0.2rem; }
+    </style>
+  </head>
+  <body>
+    <div class="lead">
+      <h1>AXLN mini projects</h1>
+      <p>The fun corner of <a href="https://www.axln.studio" target="_blank" rel="noreferrer">axln.studio</a>: small, original, in-browser experiments. Hand-rolled Canvas 2D (no framework), one lazy module each. Open any folder for its README, or run the lot with Vite.</p>
+      <p class="mono" style="color: var(--ink-55); font-size: var(--step--1);">npm install &nbsp;&middot;&nbsp; npm run dev</p>
+    </div>
+      <section class="group">
+        <h2 class="group__head">Code & data toys</h2>
+        <div class="grid">
+        <a class="card" href="nntrainer/">
+          <span class="card__name">neural net</span>
+          <span class="card__blurb">a multilayer perceptron trained live in your browser with TensorFlow.js</span>
+          <span class="card__id mono">nntrainer</span>
+        </a>
+        <a class="card" href="perceptron/">
+          <span class="card__name">perceptron</span>
+          <span class="card__blurb">the 1958 Rosenblatt perceptron, honest about what one line can't split</span>
+          <span class="card__id mono">perceptron</span>
+        </a>
+        <a class="card" href="digits/">
+          <span class="card__name">digit match</span>
+          <span class="card__blurb">draw 0–9, matched to ten averaged templates by cosine similarity</span>
+          <span class="card__id mono">digits</span>
+        </a>
+        <a class="card" href="kmeans/">
+          <span class="card__name">k-means</span>
+          <span class="card__blurb">Lloyd's clustering algorithm, assign-and-move, running every frame</span>
+          <span class="card__id mono">kmeans</span>
+        </a>
+        <a class="card" href="regression/">
+          <span class="card__name">gradient descent</span>
+          <span class="card__blurb">a straight line fitted by gradient descent, not a closed-form formula</span>
+          <span class="card__id mono">regression</span>
+        </a>
+        </div>
+      </section>
+      <section class="group">
+        <h2 class="group__head">Creative-coding sketches</h2>
+        <div class="grid">
+        <a class="card" href="torus/">
+          <span class="card__name">ascii torus</span>
+          <span class="card__blurb">the spinning ASCII donut: surface luminance mapped to a glyph ramp</span>
+          <span class="card__id mono">torus</span>
+        </a>
+        <a class="card" href="reactdiff/">
+          <span class="card__name">reaction-diffusion</span>
+          <span class="card__blurb">the Gray-Scott model drawn as a field of characters</span>
+          <span class="card__id mono">reactdiff</span>
+        </a>
+        <a class="card" href="ripple/">
+          <span class="card__name">ripple</span>
+          <span class="card__blurb">the 2-D wave equation solved on a grid in real time</span>
+          <span class="card__id mono">ripple</span>
+        </a>
+        <a class="card" href="lsystem/">
+          <span class="card__name">l-system</span>
+          <span class="card__blurb">grammar rules rewritten into a string, read as turtle moves</span>
+          <span class="card__id mono">lsystem</span>
+        </a>
+        <a class="card" href="life/">
+          <span class="card__name">game of life</span>
+          <span class="card__blurb">Conway's Game of Life, four rules, paint cells to seed it</span>
+          <span class="card__id mono">life</span>
+        </a>
+        <a class="card" href="sand/">
+          <span class="card__name">ascii sand</span>
+          <span class="card__blurb">a falling-sand cellular automaton that heaps up at its angle of repose</span>
+          <span class="card__id mono">sand</span>
+        </a>
+        <a class="card" href="warp/">
+          <span class="card__name">warp</span>
+          <span class="card__blurb">a starfield you fly through, cursor-steered vanishing point</span>
+          <span class="card__id mono">warp</span>
+        </a>
+        <a class="card" href="clock/">
+          <span class="card__name">ascii clock</span>
+          <span class="card__blurb">your real local time drawn as three glyph hands with trigonometry</span>
+          <span class="card__id mono">clock</span>
+        </a>
+        <a class="card" href="dragtype/">
+          <span class="card__name">drag to type</span>
+          <span class="card__blurb">a phrase that types itself out along your drag, faster as you move</span>
+          <span class="card__id mono">dragtype</span>
+        </a>
+        <a class="card" href="inkfill/">
+          <span class="card__name">draw to fill</span>
+          <span class="card__blurb">draw a closed shape and release: the inside floods with type</span>
+          <span class="card__id mono">inkfill</span>
+        </a>
+        </div>
+      </section>
+      <section class="group">
+        <h2 class="group__head">Type toys</h2>
+        <div class="grid">
+        <a class="card" href="typebend/">
+          <span class="card__name">warp type</span>
+          <span class="card__blurb">a wall of type that bulges toward the cursor like a lens</span>
+          <span class="card__id mono">typebend</span>
+        </a>
+        <a class="card" href="magnet/">
+          <span class="card__name">letter magnet</span>
+          <span class="card__blurb">a field of letters that scatters from the cursor, then settles</span>
+          <span class="card__id mono">magnet</span>
+        </a>
+        <a class="card" href="springword/">
+          <span class="card__name">elastic type</span>
+          <span class="card__blurb">the letters of a word hang on springs, grab one and twang it</span>
+          <span class="card__id mono">springword</span>
+        </a>
+        </div>
+      </section>
+  </body>
+</html>
